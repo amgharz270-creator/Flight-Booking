@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+@layer base {
+  :root {
+    --color-primary: #0a7ea4;
+    --color-background: #ffffff;
+    --color-surface: #f5f5f5;
+    --color-foreground: #11181C;
+    --color-muted: #687076;
+    --color-border: #E5E7EB;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+  }
+
+  :root[data-theme="dark"] {
+    --color-primary: #0a7ea4;
+    --color-background: #151718;
+    --color-surface: #1e2022;
+    --color-foreground: #ECEDEE;
+    --color-muted: #9BA1A6;
+    --color-border: #334155;
+    --color-success: #4ADE80;
+    --color-warning: #FBBF24;
+    --color-error: #F87171;
+  }
+}
+
+/* Animations pour les boutons */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-screen {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Style pour les inputs */
+.input-icon {
+  transition: color 0.2s ease;
+}
+
+/* Effet de focus */
+.input-focused {
+  border-color: var(--color-primary);
+  shadow-color: var(--color-primary);
+  shadow-opacity: 0.1;
+  shadow-radius: 10px;
+}
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Better touch targets */
+button, 
+[role="button"],
+input,
+select,
+textarea {
+  @apply cursor-pointer;
+}
+
+/* Hide scrollbar for cleaner look */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
